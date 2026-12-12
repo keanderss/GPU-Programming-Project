@@ -5,23 +5,18 @@ For now, this repo contains a basic CUDA Vector Add application.
 ## Requirements
  - A CUDA Compatible GPU
  - NVCC and CUDA Toolkit [[Link](https://developer.nvidia.com/cuda-toolkit-archive)]
+ - Make
 
-## Basic usage with make
+## Basic usage
 
-Build with make:
-
-```sh
-make
-```
-
-Run the binary:
+Build with make and run the binary with the basic vecadd program:
 
 ```sh
-./main
+./run.sh --program=vecadd
 ```
 
 Custom vector size:
 
 ```sh
-./main --vec-sz=10
+./run.sh --program=vecadd --vec-sz=10
 ```

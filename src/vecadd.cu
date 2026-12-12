@@ -1,22 +1,20 @@
 #include <stdio.h>
-#include <string.h>
-#include "kernel.cu"
+#include <helpers.cuh>
 
-void cudaCheck(cudaError_t err) {
-    if (err != cudaSuccess) {
-        fprintf(stderr, "CUDA Error: %s\n", cudaGetErrorString(err));
-        exit(EXIT_FAILURE);
-    }
+__global__ void vecAdd_kernel(float *V1_d, float *V2_d, float *V3_d, int size) {
+    int idx = blockIdx.x*blockDim.x + threadIdx.x;
+    if (idx > size) return;
+    V3_d[idx] = V1_d[idx] + V2_d[idx];
 }
 
-int main(int argc, char *argv[]) {
+int vecAdd(int argc, char *argv[]) {
     int size;
     size_t V1_size, V2_size, V3_size;
     float *V1_h, *V2_h, *V3_h;
     float *V1_d, *V2_d, *V3_d;
 
-    if (argc > 1 && strncmp(argv[1], "--vec-sz=", 9) == 0) {
-        size = atoi(argv[1] + 9);
+    if (argc > 2 && strncmp(argv[2], "--vec-sz=", 9) == 0) {
+        size = atoi(argv[2] + 9);
         if (size <= 0) {
             fprintf(stderr, "Error: Invalid vector size\n");
             exit(EXIT_FAILURE);
@@ -55,7 +53,7 @@ int main(int argc, char *argv[]) {
     int block_size = 128;
     int block_count = (size + block_size - 1) / block_size;
 
-    kernel<<<block_count, block_size>>>(V1_d, V2_d, V3_d, size);
+    vecAdd_kernel<<<block_count, block_size>>>(V1_d, V2_d, V3_d, size);
 
     cudaCheck(cudaDeviceSynchronize());
 
@@ -79,6 +77,6 @@ int main(int argc, char *argv[]) {
     V2_h = NULL;
     free(V3_h);
     V3_h = NULL;
-
+    
     return EXIT_SUCCESS;
 }

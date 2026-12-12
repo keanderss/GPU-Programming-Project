@@ -1,2 +1,19 @@
-main: main.cu kernel.cu
-	nvcc main.cu -o $@
+NVCC = nvcc
+CFLAGS = -Iinclude
+DEPS = include/vecadd.cuh include/helpers.cuh
+OBJ = src/main.o src/vecadd.o src/helpers.o
+TARGET = bin/main
+
+target: $(TARGET)
+
+$(TARGET): $(OBJ) | bin
+	$(NVCC) -o $@ $^
+
+bin:
+	mkdir -p $@
+
+%.o: %.cu $(DEPS)
+	$(NVCC) -c -o $@ $< $(CFLAGS)
+
+clean:
+	rm -rf src/*.o $(TARGET)
