@@ -1,7 +1,7 @@
 NVCC = nvcc
 CFLAGS = -Iinclude
-DEPS = include/vecadd.cuh include/helpers.cuh
-OBJ = src/main.o src/vecadd.o src/helpers.o
+DEPS = include/vecadd.cuh include/helpers.cuh include/cgol.cuh
+OBJ = src/main.o src/vecadd.o src/helpers.o src/cgol.o
 TARGET = bin/main
 
 target: $(TARGET)

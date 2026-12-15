@@ -20,3 +20,8 @@ Custom vector size:
 ```sh
 ./run.sh --program=vecadd --vec-sz=10
 ```
+
+Game of life example:
+```sh
+./run.sh --program=cgol --input=input/still/block.txt
+```

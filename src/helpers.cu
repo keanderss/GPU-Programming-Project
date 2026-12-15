@@ -54,6 +54,7 @@ GameBoard validateGameBoard(char *inputData, size_t inputSize) {
     for (int i = 0; i < inputSize; i++) {
         if ((board.width != 0 && currentWidth > board.width) || (currentWidth < board.width && inputData[i] == '\n')) {
             fprintf(stderr, "validateGameBoard: Badly formatted input\n");
+            free(board.cells);
             exit(EXIT_FAILURE);
         }
 

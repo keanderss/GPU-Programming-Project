@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <vecadd.cuh>
+#include <cgol.cuh>
 
 int main(int argc, char *argv[]) {
     char *program;
@@ -16,8 +17,14 @@ int main(int argc, char *argv[]) {
         exit(EXIT_FAILURE);
     }
 
+    // List of programs below
+
     if (strcmp(program, "vecadd") == 0) {
         vecAdd(argc, argv);
+    }
+
+    if (strcmp(program, "cgol") == 0) {
+        cgol(argc, argv);
     }
 
     return EXIT_SUCCESS;
