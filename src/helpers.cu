@@ -45,5 +45,38 @@ char *readFile(const char *filename, size_t *file_size) {
 }
 
 GameBoard validateGameBoard(char *inputData, size_t inputSize) {
+    GameBoard board;
+    board.width = 0;
+    board.height = 0;
+    board.cells = NULL;
 
+    size_t currentWidth = 0;
+    for (int i = 0; i < inputSize; i++) {
+        if ((board.width != 0 && currentWidth > board.width) || (currentWidth < board.width && inputData[i] == '\n')) {
+            fprintf(stderr, "validateGameBoard: Badly formatted input\n");
+            exit(EXIT_FAILURE);
+        }
+
+        if (inputData[i] == '\n') {
+            if (board.width == 0) board.width = currentWidth;
+            board.height += 1;
+            currentWidth = 0;
+            continue;
+        }
+
+        if (inputSize - ((board.width + 1)*board.height) > board.width && currentWidth == 0) {
+            char *temp = (char*)realloc(board.cells, board.width*board.height);
+            if (temp == NULL) {
+                fprintf(stderr, "validateGameBoard: Memory allocation failed\n");
+                free(board.cells);
+                exit(EXIT_FAILURE);
+            }
+            board.cells = temp;
+        }
+        
+        board.cells[i - board.height] = inputData[i];
+        currentWidth++;
+    }
+
+    return board;
 }
